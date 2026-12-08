@@ -1,0 +1,42 @@
+# Shared settings. Every method uses the same model, data, sequence length,
+# batch size, epochs, and seed, so differences come from the method itself.
+model_name: Qwen/Qwen2.5-0.5B-Instruct
+dataset: data/synthetic      # local directory with train.jsonl / test.jsonl (see efb.synth)
+max_seq_length: 1024
+num_train_epochs: 2
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+warmup_ratio: 0.05
+seed: 42
+
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0.0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+# Hourly price of the GPU you report cost against (e.g., an on-demand T4 on your
+# cloud of choice). Leave null to skip the cost column.
+gpu_hourly_usd: null
+gpu_price_source: null     # e.g., "<provider> on-demand T4, <region>, checked <date>"
+
+eval_examples: 50          # test examples used for generation + judging
+max_new_tokens: 512
+
+output_root: outputs
+results_dir: results
+
+# Synthetic data generation (python -m efb.synth.profiles / .letters / .build)
+synth:
+  out_dir: data/synthetic
+  n_profiles: 1200
+  test_fraction: 0.2
+  seed: 7
+  teacher_model: Qwen/Qwen2.5-7B-Instruct   # Apache 2.0
+  teacher_load_in_4bit: true                # fits comfortably on a 16 GB T4
+  temperature: 0.7
+  top_p: 0.9
+  batch_size: 8
+  max_new_tokens: 600
+  min_words: 120
+  max_words: 450

@@ -1,0 +1,2 @@
+method: qlora_hf
+learning_rate: 2.0e-4

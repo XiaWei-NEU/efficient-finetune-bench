@@ -1,0 +1,2 @@
+method: full_ft
+learning_rate: 2.0e-5      # full fine-tuning needs a much lower LR than LoRA

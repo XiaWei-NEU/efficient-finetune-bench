@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "efficient-finetune-bench"
+version = "0.1.0"
+description = "Benchmark full fine-tuning vs LoRA vs QLoRA (HF and Unsloth) on a single T4 GPU"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+# Versions are intentionally unpinned here. After the first successful Colab run,
+# freeze the working set with `pip freeze > requirements-lock.txt`.
+dependencies = [
+  "pyyaml",
+  "requests",
+]
+
+[project.optional-dependencies]
+gpu = ["torch", "transformers", "peft", "accelerate", "bitsandbytes", "datasets"]
+unsloth = ["unsloth"]
+serve = ["fastapi", "uvicorn"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,2 @@
+method: lora_fp16
+learning_rate: 2.0e-4
